@@ -4,7 +4,7 @@ import {AppRegistry, FocusScope, ScrollView, View, Text, Keyboard} from '@ps5-re
 const NAV = [
   ['home', 'الرئيسية'],
   ['games', 'الألعاب'],
-  ['apps', 'التطبيقات'],
+  ['apps', 'التطبيقات المنزلية'],
   ['themes', 'الثيمات'],
   ['updates', 'التحديثات وDLC'],
   ['downloads', 'التنزيلات'],
