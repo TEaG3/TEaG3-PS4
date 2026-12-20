@@ -1,0 +1,42 @@
+name: TEaG3 Web Edition
+
+on:
+  push:
+    branches:
+      - feature/teag3-arabic-store-suite
+    paths:
+      - "web/**"
+      - "design/ameer-theme-system/**"
+      - ".github/workflows/build-teag3-web.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - "design/ameer-theme-system/**"
+      - ".github/workflows/build-teag3-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-web:
+    name: Validate Arabic web edition
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check web/app.js
+      - name: Run web smoke tests
+        run: node web/test-web.mjs
+      - name: Upload website files
+        uses: actions/upload-artifact@v4
+        with:
+          name: TEaG3-Web-Edition
+          path: |
+            web/
+            design/ameer-theme-system/theme-system.css
+            design/ameer-theme-system/theme-manager.js
+          if-no-files-found: error
