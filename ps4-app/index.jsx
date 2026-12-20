@@ -76,6 +76,7 @@ function App() {
   const [message,setMessage] = useState('مرحباً بك في بوابة TEaG3 العربية');
   const [detail,setDetail] = useState(null);
   const [query,setQuery] = useState('');
+  const [gameFilter,setGameFilter] = useState('all');
   const colors = THEMES[themeIndex];
 
   const notify = value => setMessage(value);
@@ -145,15 +146,23 @@ function App() {
     </ScrollView>
   );
 
-  const renderGames = () => (
-    <ScrollView style={{flex:1}}>
-      {sectionTitle('مكتبة الألعاب','تصفح العناصر التجريبية حسب النوع')}
-      <View style={{flexDirection:'row',gap:10,marginBottom:18}}>
-        {['الكل','Homebrew','Freeware','نسخ المستخدم'].map((label,index)=><ActionButton key={label} label={label} colors={colors} active={index===0} onPress={()=>notify('عامل التصفية: '+label)}/>)}
-      </View>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:14}}>{GAMES.map(card)}</View>
-    </ScrollView>
-  );
+  const renderGames = () => {
+    const filtered = GAMES.filter(item => gameFilter === 'all' || item.type === gameFilter);
+    return (
+      <ScrollView style={{flex:1}}>
+        {sectionTitle('مكتبة الألعاب','تصفح العناصر التجريبية حسب النوع')}
+        <View style={{flexDirection:'row',gap:10,marginBottom:18}}>
+          {[
+            ['all','الكل'],
+            ['Homebrew','Homebrew'],
+            ['Freeware','Freeware'],
+            ['User backup','نسخ المستخدم'],
+          ].map(([value,label])=><ActionButton key={value} label={label} colors={colors} active={gameFilter===value} onPress={()=>setGameFilter(value)}/>)}
+        </View>
+        <View style={{flexDirection:'row',flexWrap:'wrap',gap:14}}>{filtered.map(card)}</View>
+      </ScrollView>
+    );
+  };
 
   const renderApps = () => (
     <ScrollView style={{flex:1}}>
