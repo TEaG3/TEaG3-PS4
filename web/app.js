@@ -95,7 +95,6 @@
     if(event.target.id==="game-sort"){state.sort=event.target.value;render();}
     if(event.target.id==="local-file"){const file=event.target.files?.[0];if(file){const box=$("#file-result");box.classList.remove("hidden");box.innerHTML=`<strong>${esc(file.name)}</strong><p class="card-meta">الحجم: ${(file.size/1048576).toFixed(2)} MB · هذا الملف لم يُرفع أو يُرسل إلى أي خادم.</p>`;}}
   });
-  window.addEventListener("ameer-theme-change",()=>{if(state.tab==="themes"||state.tab==="settings")render();});
   let deferredInstall=null;
   window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstall=event;});
   if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
