@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JVK3R/ps5-react/1c2436486223c6728dad59d1f92494c28ed11c72/app.schema.json",
+  "titleId": "PPSA99099",
+  "contentId": "UP9000-PPSA99099_00-TEAG3ARABIC00001",
+  "name": "TEaG3 Arabic Portal",
+  "version": "01.000.000",
+  "ps4Version": "01.000",
+  "ps4": {
+    "titleId": "TEAG00001",
+    "contentId": "IV0000-TEAG00001_00-TEAG3ARABIC00001"
+  },
+  "render": {
+    "width": 1920,
+    "height": 1080
+  },
+  "surface": {
+    "width": 1920,
+    "height": 1080
+  },
+  "timeoutSeconds": 0,
+  "textFonts": ["arabic", "symbols"]
+}

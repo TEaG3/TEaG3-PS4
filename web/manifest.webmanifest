@@ -1,0 +1,12 @@
+{
+  "name": "TEaG3 بوابة PS4 العربية",
+  "short_name": "TEaG3",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080B10",
+  "theme_color": "#080B10",
+  "description": "بوابة TEaG3 العربية لإدارة المكتبة والتطبيقات المنزلية."
+}
