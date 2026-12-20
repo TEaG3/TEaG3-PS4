@@ -21,6 +21,6 @@ assert.match(js, /navigator\.serviceWorker\.register/);
 assert.match(js, /getGamepads/);
 assert.match(css, /--app-bg/);
 assert.match(css, /@media/);
-assert.doesNotMatch(js, /https?:\/\/[^\s"'\x60]+\.pkg/i, 'No hard-coded PKG download URLs in demo data');
+assert.ok(!js.includes('https://'), 'Demo catalog must not contain hard-coded external download sources');
 
 console.log('PASS: Arabic RTL shell, nine tabs, local state, themes, PWA hooks and controller input.');
