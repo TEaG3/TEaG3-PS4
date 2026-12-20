@@ -1,0 +1,106 @@
+name: TEaG3 PS4 PKG
+
+on:
+  push:
+    branches:
+      - feature/teag3-arabic-store-suite
+    paths:
+      - "ps4-app/**"
+      - ".github/workflows/build-teag3-ps4.yml"
+  pull_request:
+    paths:
+      - "ps4-app/**"
+      - ".github/workflows/build-teag3-ps4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ps4:
+    name: Build TEaG3 PS4 package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out TEaG3 app
+        uses: actions/checkout@v4
+        with:
+          path: teag3
+
+      - name: Check out pinned PS4-capable React framework
+        uses: actions/checkout@v4
+        with:
+          repository: JVK3R/ps5-react
+          ref: 1c2436486223c6728dad59d1f92494c28ed11c72
+          path: framework
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang-18 llvm-18 llvm-18-dev cmake make python3-venv \
+            zlib1g-dev build-essential pkg-config unzip zip curl zstd nasm \
+            libsdl2-dev libcurl4-openssl-dev libarchive-dev libarchive-tools \
+            liblzma-dev libssl-dev libicu-dev
+
+      - name: Install OpenOrbis PS4 toolchain v0.5.4
+        env:
+          TOOLCHAIN_URL: https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz
+          TOOLCHAIN_SHA256: 3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526
+        run: |
+          mkdir -p "$RUNNER_TEMP/oo-toolchain" "$RUNNER_TEMP/PS4Toolchain"
+          curl -fL "$TOOLCHAIN_URL" -o "$RUNNER_TEMP/oo-toolchain.tar.gz"
+          echo "$TOOLCHAIN_SHA256  $RUNNER_TEMP/oo-toolchain.tar.gz" | sha256sum -c -
+          first="$(tar -tzf "$RUNNER_TEMP/oo-toolchain.tar.gz" | head -n 1)"
+          if [[ "$first" == */* ]]; then
+            tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/PS4Toolchain" --strip-components=1
+          else
+            tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/PS4Toolchain"
+          fi
+          test -x "$RUNNER_TEMP/PS4Toolchain/bin/linux/create-fself"
+          test -f "$RUNNER_TEMP/PS4Toolchain/bin/linux/PkgTool.Core"
+          echo "OO_PS4_TOOLCHAIN=$RUNNER_TEMP/PS4Toolchain" >> "$GITHUB_ENV"
+
+      - name: Install Node and Python dependencies
+        working-directory: framework
+        run: |
+          npm ci
+          python3 -m venv "$RUNNER_TEMP/ps4-venv"
+          "$RUNNER_TEMP/ps4-venv/bin/pip" install --disable-pip-version-check -r requirements.txt
+          echo "$RUNNER_TEMP/ps4-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Check PS4 app configuration
+        working-directory: teag3
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          app = json.loads(Path("ps4-app/app.json").read_text())
+          assert app["ps4"]["titleId"] == "TEAG00001"
+          assert app["render"] == {"width": 1920, "height": 1080}
+          assert "arabic" in app["textFonts"]
+          print("PS4 app manifest is valid for the selected build profile.")
+          PY
+
+      - name: Build fake PKG for GoldHEN
+        working-directory: framework
+        run: |
+          python3 tools/build_ps4.py \
+            --app-dir "$GITHUB_WORKSPACE/teag3/ps4-app" \
+            --toolchain "$OO_PS4_TOOLCHAIN" \
+            --llvm /usr/lib/llvm-18/bin \
+            --network sce
+
+      - name: Upload PS4 package and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TEaG3-PS4-PKG-and-logs
+          path: |
+            framework/dist/ps4/*.pkg
+            framework/.build/ps4-app/ps4/*.log
+          if-no-files-found: warn
