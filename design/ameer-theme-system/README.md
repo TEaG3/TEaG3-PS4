@@ -17,10 +17,20 @@ This folder contains a standalone Arabic RTL theme preview and reusable color to
 - `theme-system.css`: semantic color tokens and seven palettes.
 - `theme-manager.js`: theme selection, local persistence, color overrides and reset.
 - `preview.html`: Arabic RTL preview with keyboard and basic DualShock navigation.
+- `test-theme-manager.cjs`: dependency-free Node.js regression tests.
 
 ## Preview and checks
 
 Open `preview.html` in a browser. Select each theme, adjust the primary and secondary accent colors, reload the page, and verify persistence. Keyboard arrow navigation, Enter, and the DualShock D-pad/Cross are supported in the preview implementation.
+
+Run the regression tests with Node.js 22 or later:
+
+```sh
+node --check design/ameer-theme-system/theme-manager.js
+node design/ameer-theme-system/test-theme-manager.cjs
+```
+
+GitHub Actions runs these checks automatically when the theme files change in a pull request or push.
 
 ## Integration boundary
 
