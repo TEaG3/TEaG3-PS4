@@ -27,10 +27,11 @@
     {id:"app-media-player",name:"مشغل الوسائط",desc:"عنصر واجهة لتطبيقات الوسائط",version:"مثال توضيحي",icon:"▶"},
     {id:"app-system-tools",name:"أدوات النظام",desc:"مساحة مخصصة لأدوات المطورين",version:"مثال توضيحي",icon:"⚙"}
   ];
+  function readArray(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch(_){return[];}}
   const state = {
     tab:"home", gameQuery:"", gameType:"all", sort:"name", globalQuery:"",
-    queue:JSON.parse(localStorage.getItem("teag3-web-queue")||"[]"),
-    favorites:JSON.parse(localStorage.getItem("teag3-web-favorites")||"[]")
+    queue:readArray("teag3-web-queue"),
+    favorites:readArray("teag3-web-favorites")
   };
   function esc(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function toast(message){toastNode.textContent=message;toastNode.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastNode.classList.remove("show"),2400);}
@@ -104,5 +105,36 @@
     if(event.altKey&&event.key==="ArrowLeft"){event.preventDefault();const keys=Object.keys(titles);setTab(keys[(keys.indexOf(state.tab)+1)%keys.length]);}
     if(event.altKey&&event.key==="ArrowRight"){event.preventDefault();const keys=Object.keys(titles);setTab(keys[(keys.indexOf(state.tab)+keys.length-1)%keys.length]);}
   });
+  // Gamepad support: standard mapping (Cross=0, Circle=1, D-pad=12..15).
+  let previousCross=false,previousCircle=false,lastPadMove=0;
+  function pollGamepad(){
+    const pads=navigator.getGamepads?navigator.getGamepads():[];
+    const pad=Array.from(pads).find(Boolean);
+    if(pad){
+      const target=document.activeElement;
+      const editing=target&&(/^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName));
+      const now=Date.now();
+      if(!editing&&now-lastPadMove>190){
+        const controls=[...document.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)')];
+        let index=controls.indexOf(target);
+        if(index<0)index=controls.findIndex(el=>el.dataset.tab===state.tab);
+        let delta=0;
+        if(pad.buttons[12]?.pressed||pad.axes[1]<-0.65)delta=-1;
+        else if(pad.buttons[13]?.pressed||pad.axes[1]>0.65)delta=1;
+        else if(pad.buttons[14]?.pressed||pad.axes[0]<-0.65)delta=1;
+        else if(pad.buttons[15]?.pressed||pad.axes[0]>0.65)delta=-1;
+        if(delta&&controls.length){controls[(Math.max(0,index)+delta+controls.length)%controls.length].focus();lastPadMove=now;}
+      }
+      const cross=!!pad.buttons[0]?.pressed;
+      if(cross&&!previousCross&&!editing)document.activeElement?.click?.();
+      previousCross=cross;
+      const circle=!!pad.buttons[1]?.pressed;
+      if(circle&&!previousCircle&&!editing&&state.tab!=="home")setTab("home");
+      previousCircle=circle;
+    }else{previousCross=false;previousCircle=false;}
+    requestAnimationFrame(pollGamepad);
+  }
+  window.addEventListener("gamepadconnected",()=>toast("تم التعرف على يد التحكم."));
+  requestAnimationFrame(pollGamepad);
   render();
 })();
