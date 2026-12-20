@@ -55,7 +55,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/oo-toolchain" "$RUNNER_TEMP/PS4Toolchain"
           curl -fL "$TOOLCHAIN_URL" -o "$RUNNER_TEMP/oo-toolchain.tar.gz"
           echo "$TOOLCHAIN_SHA256  $RUNNER_TEMP/oo-toolchain.tar.gz" | sha256sum -c -
-          first="$(tar -tzf "$RUNNER_TEMP/oo-toolchain.tar.gz" | head -n 1)"
+          tar -tzf "$RUNNER_TEMP/oo-toolchain.tar.gz" > "$RUNNER_TEMP/oo-toolchain-files.txt"
+          first="$(sed -n '1p' "$RUNNER_TEMP/oo-toolchain-files.txt")"
           if [[ "$first" == */* ]]; then
             tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/PS4Toolchain" --strip-components=1
           else
