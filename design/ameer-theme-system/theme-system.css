@@ -1,0 +1,21 @@
+/* TEaG3-PS4 / Ameer theme tokens. Standalone; does not alter the closed-source PKG. */
+:root,:root[data-theme="ameer"] {
+ color-scheme:dark;
+ --ameer-bg-primary:#080B10;--ameer-bg-secondary:#111923;
+ --ameer-neon-green:#76FF03;--ameer-electric-blue:#00C8FF;--ameer-gold:#F5B942;
+ --ameer-success:#76FF03;--ameer-warning:#F5B942;--ameer-error:#FF626B;
+ --ameer-text-primary:#F4F7FA;--ameer-text-secondary:#8996A7;
+ --ameer-green-glow:rgba(118,255,3,.18);--ameer-blue-glow:rgba(0,200,255,.18);--ameer-gold-glow:rgba(245,185,66,.16);
+ --ameer-border:rgba(255,255,255,.08);--ameer-green-border:rgba(118,255,3,.35);--ameer-blue-border:rgba(0,200,255,.35);
+ --theme-bg:var(--ameer-bg-primary);--theme-panel:var(--ameer-bg-secondary);
+ --theme-accent:var(--ameer-neon-green);--theme-accent-2:var(--ameer-electric-blue);--theme-gold:var(--ameer-gold);
+ --theme-text:var(--ameer-text-primary);--theme-muted:var(--ameer-text-secondary);--theme-border:var(--ameer-border);
+ --theme-glow:var(--ameer-green-glow);--theme-success:var(--ameer-success);--theme-warning:var(--ameer-warning);--theme-error:var(--ameer-error);
+}
+:root[data-theme="cyberpunk"]{--theme-bg:#0B0B0F;--theme-panel:#20202A;--theme-accent:#FCEE09;--theme-accent-2:#00E5FF;--theme-gold:#FFB000;--theme-text:#F7F5E9;--theme-muted:#A5A3B2;--theme-border:rgba(252,238,9,.20);--theme-glow:rgba(252,238,9,.18);--theme-success:#76FF03;--theme-warning:#FFB000;--theme-error:#FF304F}
+:root[data-theme="red-dead"]{--theme-bg:#17130F;--theme-panel:#30231B;--theme-accent:#A64B2A;--theme-accent-2:#D49A55;--theme-gold:#D8C6A5;--theme-text:#F3E9D8;--theme-muted:#B7A58E;--theme-border:rgba(212,154,85,.22);--theme-glow:rgba(166,75,42,.20);--theme-success:#8FA66A;--theme-warning:#D49A55;--theme-error:#C94D43}
+:root[data-theme="last-of-us"]{--theme-bg:#151A16;--theme-panel:#252E27;--theme-accent:#64745A;--theme-accent-2:#A5A18E;--theme-gold:#D6C9A8;--theme-text:#F0F0E8;--theme-muted:#A5AA9B;--theme-border:rgba(165,161,142,.20);--theme-glow:rgba(100,116,90,.18);--theme-success:#8DA66B;--theme-warning:#C6A66A;--theme-error:#C86B62}
+:root[data-theme="horizon"]{--theme-bg:#101B20;--theme-panel:#1B3036;--theme-accent:#00B8B0;--theme-accent-2:#E58B42;--theme-gold:#D8C6A4;--theme-text:#F1F5F2;--theme-muted:#9BAEAA;--theme-border:rgba(0,184,176,.22);--theme-glow:rgba(0,184,176,.18);--theme-success:#76C98B;--theme-warning:#E58B42;--theme-error:#E16B62}
+:root[data-theme="ghost-of-tsushima"]{--theme-bg:#111111;--theme-panel:#292323;--theme-accent:#9E2028;--theme-accent-2:#C9A45C;--theme-gold:#E8DFCE;--theme-text:#F4F0E8;--theme-muted:#B4AAA0;--theme-border:rgba(201,164,92,.22);--theme-glow:rgba(158,32,40,.20);--theme-success:#91A67B;--theme-warning:#C9A45C;--theme-error:#C33A42}
+:root[data-theme="assassin-mirage"]{--theme-bg:#101820;--theme-panel:#1D303A;--theme-accent:#286D70;--theme-accent-2:#C5A46D;--theme-gold:#E8E0D0;--theme-text:#F3F0E8;--theme-muted:#AAB8B5;--theme-border:rgba(197,164,109,.22);--theme-glow:rgba(40,109,112,.20);--theme-success:#7DAA83;--theme-warning:#C5A46D;--theme-error:#C86B68}
+:root{--app-bg:var(--theme-bg);--app-surface:var(--theme-panel);--app-accent:var(--theme-accent);--app-accent-secondary:var(--theme-accent-2);--app-text:var(--theme-text);--app-muted:var(--theme-muted);--app-border:var(--theme-border)}
