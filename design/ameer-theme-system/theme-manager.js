@@ -1,6 +1,6 @@
 /* Dependency-free browser theme manager for TEaG3. */
 (function(root){"use strict";
-const KEY="teag3-theme-v1",DEFAULT="ameer";
+const KEY="teag3-ameer-theme-v1",DEFAULT="ameer";
 const THEMES=["ameer","cyberpunk","red-dead","last-of-us","horizon","ghost-of-tsushima","assassin-mirage"];
 const CUSTOM=["--theme-accent","--theme-accent-2","--theme-bg","--theme-panel"];
 function read(){try{const x=JSON.parse(root.localStorage.getItem(KEY)||"{}");return x&&typeof x==="object"?x:{}}catch(_){return{}}}
