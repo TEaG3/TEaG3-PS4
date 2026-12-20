@@ -52,19 +52,20 @@ jobs:
           TOOLCHAIN_URL: https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz
           TOOLCHAIN_SHA256: 3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526
         run: |
-          mkdir -p "$RUNNER_TEMP/oo-toolchain" "$RUNNER_TEMP/PS4Toolchain"
+          mkdir -p "$RUNNER_TEMP/oo-toolchain"
           curl -fL "$TOOLCHAIN_URL" -o "$RUNNER_TEMP/oo-toolchain.tar.gz"
           echo "$TOOLCHAIN_SHA256  $RUNNER_TEMP/oo-toolchain.tar.gz" | sha256sum -c -
-          tar -tzf "$RUNNER_TEMP/oo-toolchain.tar.gz" > "$RUNNER_TEMP/oo-toolchain-files.txt"
-          first="$(sed -n '1p' "$RUNNER_TEMP/oo-toolchain-files.txt")"
-          if [[ "$first" == */* ]]; then
-            tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/PS4Toolchain" --strip-components=1
-          else
-            tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/PS4Toolchain"
+          tar -xzf "$RUNNER_TEMP/oo-toolchain.tar.gz" -C "$RUNNER_TEMP/oo-toolchain"
+          toolchain_bin="$(find "$RUNNER_TEMP/oo-toolchain" -path '*/bin/linux/create-fself' -type f -print -quit)"
+          if [[ -z "$toolchain_bin" ]]; then
+            echo "OpenOrbis archive extracted, but bin/linux/create-fself was not found."
+            find "$RUNNER_TEMP/oo-toolchain" -maxdepth 4 -type f | head -n 40
+            exit 1
           fi
-          test -x "$RUNNER_TEMP/PS4Toolchain/bin/linux/create-fself"
-          test -f "$RUNNER_TEMP/PS4Toolchain/bin/linux/PkgTool.Core"
-          echo "OO_PS4_TOOLCHAIN=$RUNNER_TEMP/PS4Toolchain" >> "$GITHUB_ENV"
+          toolchain_root="${toolchain_bin%/bin/linux/create-fself}"
+          test -f "$toolchain_root/bin/linux/PkgTool.Core"
+          echo "Resolved OpenOrbis toolchain root: $toolchain_root"
+          echo "OO_PS4_TOOLCHAIN=$toolchain_root" >> "$GITHUB_ENV"
 
       - name: Install Node and Python dependencies
         working-directory: framework
