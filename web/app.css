@@ -20,7 +20,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .sidebar-foot small{display:block;margin:7px 0 0 18px}
 .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--app-accent);margin-left:8px;box-shadow:0 0 10px var(--theme-glow)}
 .main-area{min-width:0;display:flex;flex-direction:column}
-.topbar{min-height:92px;padding:18px clamp(20px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--app-border);background:rgba(8,11,16,.94);backdrop-filter:blur(14px)}
+.topbar{min-height:92px;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--app-border);background:rgba(8,11,16,.94);backdrop-filter:blur(14px)}
 .eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--app-accent);font-weight:800}
 .topbar h1{margin:2px 0 0;font-size:24px}
 .top-actions{display:flex;align-items:center;gap:10px}
@@ -28,13 +28,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .icon-button,.profile-button{min-width:42px;min-height:42px;border-radius:12px;border:1px solid var(--app-border);background:var(--app-surface);color:var(--app-text)}
 .icon-button{font-size:24px}
 .profile-button{background:var(--app-accent);color:var(--app-bg);font-weight:900}
-.content{width:min(1500px,100%);margin:0 auto;padding:clamp(20px,3vw,42px);flex:1}
-.footer{display:flex;justify-content:space-between;gap:12px;padding:13px clamp(20px,3vw,44px);border-top:1px solid var(--app-border);font-size:10px;color:var(--app-muted)}
+.content{width:100%;max-width:1500px;margin:0 auto;padding:32px;flex:1}
+.footer{display:flex;justify-content:space-between;gap:12px;padding:13px 32px;border-top:1px solid var(--app-border);font-size:10px;color:var(--app-muted)}
 .hero{position:relative;overflow:hidden;min-height:270px;padding:34px;border-radius:22px;border:1px solid var(--app-border);background:linear-gradient(115deg,rgba(118,255,3,.14),var(--app-surface) 58%,rgba(0,200,255,.08));display:flex;align-items:center}
-.hero:after{content:"TEaG3";position:absolute;left:4%;bottom:-42px;font-size:clamp(100px,18vw,230px);font-weight:900;letter-spacing:-12px;color:rgba(255,255,255,.04);pointer-events:none}
+.hero:after{content:"TEaG3";position:absolute;left:4%;bottom:-42px;font-size:180px;font-weight:900;letter-spacing:-12px;color:rgba(255,255,255,.04);pointer-events:none}
 .hero-copy{position:relative;z-index:1;max-width:680px}
 .hero-kicker{color:var(--app-accent);font-size:12px;font-weight:800;letter-spacing:1px}
-.hero h2{font-size:clamp(26px,3vw,42px);line-height:1.35;margin:10px 0}
+.hero h2{font-size:38px;line-height:1.35;margin:10px 0}
 .hero p{max-width:560px;color:var(--app-muted);line-height:1.9;margin:0 0 20px}
 .button{min-height:44px;padding:10px 17px;border-radius:10px;border:1px solid var(--app-border);background:var(--app-surface);color:var(--app-text);font-weight:700}
 .button.primary{background:var(--app-accent);color:var(--app-bg);border-color:var(--app-accent)}
@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .setting small{display:block;color:var(--app-muted);font-size:10px;margin-top:4px}
 .empty-state{text-align:center;padding:40px 18px;color:var(--app-muted);line-height:1.9}
 .empty-state strong{display:block;color:var(--app-text);font-size:16px;margin-bottom:6px}
-.toast{position:fixed;bottom:24px;left:24px;z-index:10;max-width:min(420px,calc(100vw - 48px));padding:12px 17px;border-radius:12px;background:var(--app-accent);color:var(--app-bg);font-size:12px;font-weight:800;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+.toast{position:fixed;bottom:24px;left:24px;z-index:10;max-width:420px;width:calc(100vw - 48px);padding:12px 17px;border-radius:12px;background:var(--app-accent);color:var(--app-bg);font-size:12px;font-weight:800;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translateY(0)}
 .color-input{width:48px;height:36px;border:0;background:transparent}
 .hidden{display:none!important}
